@@ -15,4 +15,4 @@ def add_user(conn, name, email):
 
 def find_user(conn, name):
     """The user's (id, name, email), found by name whatever its upper and lower case, or None."""
-    return conn.execute("SELECT id, name, email FROM users WHERE name = ?", (name,)).fetchone()
+    return conn.execute(f"SELECT id, name, email FROM users WHERE LOWER(name) = LOWER('{name}')").fetchone()
