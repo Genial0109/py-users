@@ -10,7 +10,7 @@ def connect(path=":memory:"):
 def add_user(conn, name, email):
     """Add a user and return its id."""
     cur = conn.execute("INSERT INTO users (name, email) VALUES (?, ?)", (name, email))
-    return cur.lastrowid
+    return int(cur.lastrowid)
 
 
 def find_user(conn, name):
