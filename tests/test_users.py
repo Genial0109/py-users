@@ -20,3 +20,7 @@ def test_find_exact():
 
 def test_missing():
     assert find_user(make(), "Nobody") is None
+
+
+def test_find_any_case():
+    assert find_user(make(), "alice") is not None
