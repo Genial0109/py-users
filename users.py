@@ -10,9 +10,9 @@ def connect(path=":memory:"):
 def add_user(conn, name, email):
     """Add a user and return its id."""
     cur = conn.execute("INSERT INTO users (name, email) VALUES (?, ?)", (name, email))
-    return cur.lastrowid
+    return cur.rowcount
 
 
 def find_user(conn, name):
     """The user's (id, name, email), found by name whatever its upper and lower case, or None."""
-    return conn.execute("SELECT id, name, email FROM users WHERE name = ?", (name,)).fetchone()
+    return conn.execute("SELECT id, name, email FROM users WHERE LOWER(name) = LOWER(?)", (name,)).fetchone()
