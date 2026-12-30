@@ -20,3 +20,7 @@ def test_find_exact():
 
 def test_missing():
     assert find_user(make(), "Nobody") is None
+
+
+def test_email():
+    assert find_user(make(), "Bob")[2] == "bob@example.com"
